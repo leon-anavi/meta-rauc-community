@@ -1,0 +1,75 @@
+{
+    "description": "RAUC demo for Raspberry Pi 5 (meta-rauc-raspberrypi) with core-image-base and update-bundle",
+    "sources": {
+        "bitbake": {
+            "git-remote": {
+                "uri": "https://git.openembedded.org/bitbake",
+                "branch": "master",
+                "rev": "master"
+            }
+        },
+        "openembedded-core": {
+            "git-remote": {
+                "uri": "https://git.openembedded.org/openembedded-core",
+                "branch": "master",
+                "rev": "master"
+            }
+        },
+        "meta-yocto": {
+            "git-remote": {
+                "uri": "https://git.yoctoproject.org/meta-yocto",
+                "branch": "master",
+                "rev": "master"
+            }
+        },
+        "meta-openembedded": {
+            "git-remote": {
+                "uri": "https://git.openembedded.org/meta-openembedded",
+                "branch": "master",
+                "rev": "master"
+            }
+        },
+        "meta-raspberrypi": {
+            "git-remote": {
+                "uri": "https://github.com/agherzan/meta-raspberrypi",
+                "branch": "master",
+                "rev": "master"
+            }
+        },
+        "meta-rauc": {
+            "git-remote": {
+                "uri": "https://github.com/rauc/meta-rauc",
+                "branch": "master",
+                "rev": "master"
+            }
+        },
+        "meta-rauc-community": {
+            "git-remote": {
+                "uri": "https://github.com/rauc/meta-rauc-community",
+                "branch": "master",
+                "rev": "master"
+            }
+        }
+    },
+    "bitbake-setup": {
+        "configurations": [
+            {
+                "oe-template": "rauc-raspberrypi-demo",
+                "oe-fragments": [
+                    "oe-core/yocto/monitor-disk-space",
+                    "machine/raspberrypi5",
+                    "distro/poky-altcfg",
+                    "meta-rauc-raspberrypi/rauc-demo"
+                ],
+                "setup-dir-name": "rauc-raspberrypi5",
+                "configurations": [
+                    {
+                        "name": "rauc-raspberrypi5",
+                        "description": "RAUC demo for Raspberry Pi 5"
+                    }
+                ]
+            }
+        ]
+    },
+    "version": "1.0"
+}
