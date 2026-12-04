@@ -1,0 +1,22 @@
+#
+# This file is intended for local configuration tweaks.
+#
+# MACHINE, DISTRO and the RAUC demo settings are provided by configuration
+# fragments (see conf/toolcfg.conf). List and change them with:
+#
+#   bitbake-config-build list-fragments
+#   bitbake-config-build enable-fragment machine/<name>
+#
+
+# Accept the licenses required by the Raspberry Pi Wi-Fi/Bluetooth firmware
+# (linux-firmware-rpidistro, see meta-raspberrypi/docs/ipcompliance.md) and
+# by recipes with commercial license flags.
+LICENSE_FLAGS_ACCEPTED = "synaptics-killswitch commercial"
+
+# Collect build statistics
+USER_CLASSES ?= "buildstats"
+
+# Never prompt for patch resolution, fail instead
+PATCHRESOLVE = "noop"
+
+CONF_VERSION = "2"
